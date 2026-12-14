@@ -1,0 +1,23 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import PostList from "@/components/PostList.astro";
+import { getPosts } from "@/lib/posts";
+
+export async function getStaticPaths() {
+	const posts = await getPosts();
+	const tags = [...new Set(posts.flatMap((p) => p.data.tags))];
+	return tags.map((tag) => ({
+		params: { tag },
+		props: { tag, posts: posts.filter((p) => p.data.tags.includes(tag)) },
+	}));
+}
+
+const { tag, posts } = Astro.props;
+---
+
+<Layout title={`#${tag}`}>
+	<h1 class="text-2xl font-bold text-zinc-900">#{tag}</h1>
+	<div class="mt-8">
+		<PostList posts={posts} />
+	</div>
+</Layout>

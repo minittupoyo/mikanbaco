@@ -1,0 +1,68 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import { render } from "astro:content";
+import PostNavCard from "@/components/PostNavCard.astro";
+import TableOfContents from "@/components/TableOfContents.astro";
+import { Icon } from "astro-icon/components"
+import { getPosts, formatDate } from "@/lib/posts";
+
+export async function getStaticPaths() {
+    const posts = await getPosts();
+    return posts.map((post, i) => ({
+        params: { id: post.id },
+        props: { post, newer: posts[i - 1], older: posts[i + 1] }
+    }))
+}
+
+const { post, newer, older } = Astro.props;
+const { Content, headings } = await render(post);
+---
+
+<Layout title={post.data.title} description={post.data.description} type="article">
+    <a href="/" class="inline-flex items-center space-x-0.5 text-sm mb-4"><Icon name="tabler:arrow-left" /><span>一覧に戻る</span></a>
+    <article>
+        <h1 class="text-2xl font-bold text-zinc-900">{post.data.title}</h1>
+        <p class="text-lg text-zinc-700 line-clamp-2">{post.data.description}</p>
+        <div class="h-px w-full my-4 bg-zinc-100"></div>
+        <div class="grid grid-cols-4 mt-10 gap-6">
+            <div class="col-span-1 space-y-6">
+                <div class="flex flex-col text-left gap-2">
+                    <p class="font-mono text-zinc-500 text-sm">PUBLISHED</p>
+                    <p class="tabular-nums">{formatDate(post.data.date)}</p>
+                </div>
+                <div class="flex flex-col text-left gap-2">
+                    <p class="font-mono text-zinc-500 text-sm">TAGS</p>
+                    <ul class="flex flex-wrap gap-2">
+                        {post.data.tags.map(tag => (
+                            <li><a href={`/tags/${encodeURIComponent(tag)}`} class="px-3 py-1 rounded-full border border-zinc-200 text-sm">{tag}</a></li>
+                        ))}
+                    </ul>
+                </div>
+            </div>
+            <div class="col-span-2 prose prose-zinc prose-a:text-mikan-600 max-w-none">
+                <Content />
+            </div>
+            <div class="col-span-1">
+                <TableOfContents headings={headings} />
+            </div>
+        </div>
+    </article>
+    <nav class="mt-16 grid grid-cols-2 gap-6 border-t border-zinc-100 pt-10">
+        <div>
+            {older && (
+                <div class="flex flex-col gap-2">
+                    <p class="font-mono text-zinc-500 text-sm">PREVIOUS</p>
+                    <PostNavCard post={older} />
+                </div>
+            )}
+        </div>
+        <div class="col-start-2">
+            {newer && (
+                <div class="flex flex-col gap-2">
+                    <p class="font-mono text-zinc-500 text-sm">NEXT</p>
+                    <PostNavCard post={newer} />
+                </div>
+            )}
+        </div>
+    </nav>
+</Layout>

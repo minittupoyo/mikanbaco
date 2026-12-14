@@ -1,0 +1,14 @@
+---
+import type { CollectionEntry } from "astro:content";
+import PostCard from "@/components/PostCard.astro";
+
+interface Props {
+	posts: CollectionEntry<"blog">[];
+}
+
+const { posts } = Astro.props;
+---
+
+<div class="grid grid-cols-3 gap-6">
+	{posts.map((post) => <PostCard post={post} />)}
+</div>

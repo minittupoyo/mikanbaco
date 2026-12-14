@@ -1,0 +1,80 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import { Icon } from "astro-icon/components";
+import profile from "@/data/profile.json";
+
+interface Link { label: string; url: string }
+interface History { period: string; title: string }
+interface Hobby { name: string, description?: string, icon: string }
+
+const { name, bio } = profile;
+const links = profile.links as Link[];
+type Skill = string | { name: string; icon?: string };
+const skills = (profile.skills as Skill[]).map((s) => (typeof s === "string" ? { name: s } : s)) as {
+	name: string;
+	icon?: string;
+}[];
+const history = profile.history as History[];
+const hobby = profile.hobby as Hobby[];
+---
+
+<Layout title="プロフィール">
+	<h1 class="text-2xl font-bold text-zinc-900">{name}</h1>
+	{bio && <p class="mt-4 whitespace-pre-line leading-relaxed">{bio}</p>}
+
+	{links.length > 0 && (
+		<section class="mt-10">
+			<h2 class="text-sm font-bold text-zinc-900">リンク</h2>
+			<ul class="mt-3 space-y-1">
+				{links.map((l) => (
+					<li><a href={l.url} class="underline underline-offset-4" rel="me noopener" target="_blank">{l.label}</a></li>
+				))}
+			</ul>
+		</section>
+	)}
+
+	{skills.length > 0 && (
+		<section class="mt-10">
+			<h2 class="text-sm font-bold text-zinc-900">スキル</h2>
+			<ul class="mt-3 flex flex-wrap gap-2">
+				{skills.map((s) => (
+					<li class="flex items-center gap-1.5 px-3 py-1 rounded-full border border-zinc-200 text-sm">
+						{s.icon && <Icon name={s.icon} class="size-4" aria-hidden="true" />}
+						{s.name}
+					</li>
+				))}
+			</ul>
+		</section>
+	)}
+
+	{history.length > 0 && (
+		<section class="mt-10">
+			<h2 class="text-sm font-bold text-zinc-900">経歴</h2>
+			<ul class="mt-3 divide-y divide-zinc-100">
+				{history.map((h) => (
+					<li class="flex gap-4 py-2">
+						<span class="w-32 shrink-0 text-sm tabular-nums text-zinc-400">{h.period}</span>
+						<span>{h.title}</span>
+					</li>
+				))}
+			</ul>
+		</section>
+	)}
+
+	{hobby.length > 0 && (
+		<section class="mt-10">
+			<h2 class="text-sm font-bold text-zinc-900">趣味</h2>
+			<div class="grid grid-cols-3 gap-6 mt-3">
+				{hobby.map(h => (
+					<div class="p-4 rounded-xl border border-zinc-200 flex-col">
+						<div class="h-12 aspect-square rounded-md bg-zinc-100 flex items-center justify-center">
+							<Icon class="text-3xl" name={h.icon} />
+						</div>
+						<h3 class="text-lg font-semibold mt-2">{h.name}</h3>
+						<p class="text-sm text-zinc-700">{h.description}</p>
+					</div>
+				))}
+			</div>
+		</section>
+	)}
+</Layout>

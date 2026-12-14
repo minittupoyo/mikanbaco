@@ -1,0 +1,23 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/noto-sans-jp";
+@import "@fontsource-variable/jetbrains-mono";
+
+@theme {
+    --font-sans: "Inter Variable", "Noto Sans JP Variable", sans-serif;
+    --font-mono: "JetBrains Mono Variable", monospace;
+    --color-mikan-50: #fff7ed;
+    --color-mikan-100: #ffedd5;
+    --color-mikan-500: #f97316;
+    --color-mikan-600: #ea580c;
+}
+
+@layer base {
+    body {
+        @apply bg-white text-zinc-800 antialiased;
+    }
+    ::selection {
+        @apply bg-mikan-100;
+    }
+}

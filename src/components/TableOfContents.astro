@@ -1,0 +1,44 @@
+---
+import type { MarkdownHeading } from "astro";
+
+interface Props {
+	headings: MarkdownHeading[];
+}
+
+const headings = Astro.props.headings.filter((h) => h.depth === 2 || h.depth === 3);
+---
+
+{headings.length > 0 && (
+	<nav data-toc aria-label="目次" class="sticky top-8 flex flex-col gap-2">
+		<p class="font-mono text-sm text-zinc-500">TABLE OF CONTENT</p>
+		<ul class="space-y-1.5 text-sm">
+			{headings.map((h) => (
+				<li class:list={[h.depth === 3 && "pl-4"]}>
+					<a href={`#${h.slug}`} class="text-zinc-600 hover:text-zinc-900 aria-[current=true]:font-bold aria-[current=true]:text-mikan-600">{h.text}</a>
+				</li>
+			))}
+		</ul>
+	</nav>
+)}
+
+<script>
+	const toc = document.querySelector<HTMLElement>("[data-toc]");
+	if (toc) {
+		const links = [...toc.querySelectorAll<HTMLAnchorElement>("a")];
+		const targets = links.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1))));
+		const visible = new Set<Element>();
+
+		const setCurrent = (i: number) =>
+			links.forEach((a, j) => a.setAttribute("aria-current", String(i === j)));
+
+		const observer = new IntersectionObserver(
+			(entries) => {
+				for (const e of entries) e.isIntersecting ? visible.add(e.target) : visible.delete(e.target);
+				const i = targets.findIndex((t) => t && visible.has(t));
+				if (i >= 0) setCurrent(i);
+			},
+			{ rootMargin: "0px 0px -70% 0px" },
+		);
+		targets.forEach((t) => t && observer.observe(t));
+	}
+</script>

@@ -1,0 +1,63 @@
+{
+  "$schema": "./profile.schema.json",
+  "name": "みにっつ",
+  "bio": "岩手県に住んでる人です。\nちょっとだけプログラミングができるよ。",
+  "links": [],
+  "skills": [
+    {
+      "name": "Go",
+      "icon": "simple-icons:go"
+    },
+    {
+      "name": "Rust",
+      "icon": "simple-icons:rust"
+    },
+    {
+      "name": "Docker",
+      "icon": "simple-icons:docker"
+    },
+    {
+      "name": "Linux",
+      "icon": "simple-icons:linux"
+    },
+    {
+      "name": "Kotlin",
+      "icon": "simple-icons:kotlin"
+    }
+  ],
+  "history": [
+    {
+      "period": "2008",
+      "title": "生まれる"
+    },
+    {
+      "period": "2021",
+      "title": "自宅サーバーを始める"
+    },
+    {
+      "period": "2023 - 2026",
+      "title": "S高等学校"
+    },
+    {
+      "period": "2026 - 現在",
+      "title": "無職"
+    }
+  ],
+  "hobby": [
+    {
+      "name": "音楽鑑賞",
+      "icon": "tabler:headphones",
+      "description": "ハマった曲しか聴かないよ。"
+    },
+    {
+      "name": "ASMR/音声作品",
+      "icon": "tabler:ear",
+      "description": "純愛しか勝たん！"
+    },
+    {
+      "name": "ガジェット",
+      "icon": "tabler:device-mobile",
+      "description": "主にスマホ(日本メーカー以外)"
+    }
+  ]
+}
