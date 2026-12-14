@@ -20,3 +20,11 @@ draft: false
 静的サイトなのでサーバーを持つ必要が無く、表示も爆速です。
 
 脆弱性対応の必要性もCMSを使う場合と同等ではないです。
+
+## リンクカード・ホバーカード
+
+[ホバーカード](https://astro.build)とか
+
+https://www.youtube.com/watch?v=xYXIh06fV_w
+
+リンクカードも出ます。

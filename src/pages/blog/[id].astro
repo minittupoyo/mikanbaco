@@ -66,3 +66,25 @@ const { Content, headings } = await render(post);
         </div>
     </nav>
 </Layout>
+
+<script>
+	const GAP = 8;
+
+	function place(root: HTMLElement) {
+		const card = root.querySelector<HTMLElement>(".hover-card");
+		if (!card) return;
+		const r = root.getBoundingClientRect();
+		const { offsetHeight: h, offsetWidth: w } = card;
+		const below = innerHeight - r.bottom - GAP;
+		const above = r.top - GAP;
+		root.dataset.placement = below < h && above > below ? "top" : "bottom";
+		root.dataset.align = r.left + w > innerWidth - GAP ? "right" : "left";
+	}
+
+	for (const type of ["mouseover", "focusin"]) {
+		document.addEventListener(type, (e) => {
+			const root = (e.target as Element).closest<HTMLElement>(".hover-card-root");
+			if (root) place(root);
+		});
+	}
+</script>
