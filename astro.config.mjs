@@ -8,6 +8,8 @@ import icon from 'astro-icon';
 import { satteri } from '@astrojs/markdown-satteri';
 import { linkCardPlugin } from './plugins/satteri-link-card';
 
+import cloudflare from '@astrojs/cloudflare';
+
 // https://astro.build/config
 export default defineConfig({
   markdown: {
@@ -18,5 +20,7 @@ export default defineConfig({
     plugins: [tailwindcss()]
   },
 
-  integrations: [react(), ...(import.meta.env.PROD ? [] : [keystatic()]), icon()]
+  integrations: [react(), ...(import.meta.env.PROD ? [] : [keystatic()]), icon()],
+  adapter: cloudflare(),
+  site: "https://mikanba.com"
 });

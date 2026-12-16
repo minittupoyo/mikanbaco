@@ -25,6 +25,7 @@
 /* リンクカード(単独行のURL) */
 .link-card {
     display: flex;
+    flex-direction: column;
     gap: 0.5rem;
     margin: 1.5rem 0;
     padding: 0.5rem;
@@ -34,9 +35,8 @@
     color: inherit;
 }
 .link-card-image {
-    width: 7rem;
-    flex-shrink: 0;
-    align-self: stretch;
+    width: 100%;
+    aspect-ratio: 1.91 / 1;
     margin: 0;
     object-fit: cover;
     border: 1px solid var(--color-zinc-100);
@@ -84,3 +84,8 @@
 .hover-card-title { font-weight: 600; }
 .hover-card-desc { color: var(--color-zinc-500); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
 .hover-card-site { display: flex; align-items: center; gap: 0.375rem; font-size: 0.75rem; color: var(--color-zinc-400); }
+
+@media (min-width: 40rem) {
+    .link-card { flex-direction: row; }
+    .link-card-image { width: 7rem; flex-shrink: 0; align-self: stretch; aspect-ratio: auto; }
+}
