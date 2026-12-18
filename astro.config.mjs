@@ -21,6 +21,6 @@ export default defineConfig({
   },
 
   integrations: [react(), ...(import.meta.env.PROD ? [] : [keystatic()]), icon()],
-  adapter: cloudflare(),
+  // adapter: cloudflare(),
   site: "https://mikanba.com"
 });
