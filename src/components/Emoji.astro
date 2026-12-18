@@ -1,0 +1,18 @@
+---
+interface Props {
+	emoji: string;
+	class?: string;
+}
+
+const { emoji, class: className } = Astro.props;
+
+const codePoints = [...emoji].map((c) => c.codePointAt(0)!.toString(16));
+const name = (codePoints.includes("200d") ? codePoints : codePoints.filter((c) => c !== "fe0f")).join("-");
+---
+
+<img
+	src={`https://cdn.jsdelivr.net/npm/@twemoji/svg@latest/${name}.svg`}
+	alt={emoji}
+	class:list={["inline-block size-[1em]", className]}
+	draggable="false"
+/>

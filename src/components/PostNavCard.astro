@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from "astro:content";
 import { formatDate } from "@/lib/posts";
+import Emoji from "./Emoji.astro";
 
 interface Props {
 	post: CollectionEntry<"blog">;
@@ -16,7 +17,7 @@ const { post } = Astro.props;
 		aria-hidden="true"
 		tabindex="-1"
 	>
-		<p class="text-4xl transition group-hover:scale-105">{post.data.emoji}</p>
+		<Emoji emoji={post.data.emoji} class="text-4xl transition group-hover:scale-105" />
 	</a>
 	<div class="flex min-w-0 flex-1 flex-col p-2">
 		<a href={`/blog/${post.id}`}>
