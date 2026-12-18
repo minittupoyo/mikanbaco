@@ -7,9 +7,11 @@ interface Props {
 	title?: string;
 	description?: string;
 	type?: "website" | "article";
+	image?: string;
 }
 
-const { title, description, type = "website" } = Astro.props;
+const { title, description, type = "website", image } = Astro.props;
+const ogImage = image ? new URL(image, Astro.site) : undefined;
 const pageTitle = title ? `${title} | みかんばこ` : "みかんばこ";
 ---
 
@@ -25,7 +27,9 @@ const pageTitle = title ? `${title} | みかんばこ` : "みかんばこ";
 		<meta property="og:type" content={type} />
 		<meta property="og:title" content={pageTitle} />
 		{description && <meta property="og:description" content={description} />}
-		<meta name="twitter:card" content="summary" />
+		{ogImage && <meta property="og:image" content={ogImage} />}
+		<meta name="twitter:card" content={ogImage ? "summary_large_image" : "summary"} />
+		{ogImage && <meta name="twitter:image" content={ogImage} />}
 		<title>{pageTitle}</title>
 	</head>
 	<body class="flex flex-col min-h-svh">

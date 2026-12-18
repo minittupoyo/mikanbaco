@@ -18,7 +18,7 @@ const { post, newer, older } = Astro.props;
 const { Content, headings } = await render(post);
 ---
 
-<Layout title={post.data.title} description={post.data.description} type="article">
+<Layout title={post.data.title} description={post.data.description} type="article" image={`/og/${post.id}.png`}>
     <a href="/" class="inline-flex items-center space-x-0.5 text-sm mb-4"><Icon name="tabler:arrow-left" /><span>一覧に戻る</span></a>
     <article>
         <h1 class="text-2xl font-bold text-zinc-900 break-words">{post.data.title}</h1>
