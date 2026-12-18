@@ -21,6 +21,7 @@ export default defineConfig({
   },
 
   integrations: [react(), ...(import.meta.env.PROD ? [] : [keystatic()]), icon()],
-  // adapter: cloudflare(),
+  // Keystaticのlocalストレージはworkerdで動かないためdevではNodeを使う
+  adapter: import.meta.env.PROD ? cloudflare() : undefined,
   site: "https://mikanba.com"
 });
