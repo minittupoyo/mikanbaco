@@ -3,6 +3,7 @@ import Layout from "@/layouts/Layout.astro";
 import { render } from "astro:content";
 import PostNavCard from "@/components/PostNavCard.astro";
 import TableOfContents from "@/components/TableOfContents.astro";
+import Lightbox from "@/components/Lightbox.astro";
 import { Icon } from "astro-icon/components"
 import { getPosts, formatDate } from "@/lib/posts";
 
@@ -65,6 +66,7 @@ const { Content, headings } = await render(post);
             )}
         </div>
     </nav>
+    <Lightbox />
 </Layout>
 
 <script>
